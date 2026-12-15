@@ -89,11 +89,11 @@ while (! eof $ih) {
     my @line = P3Utils::get_fields($ih);
     my ($genomeID, $contigID, $start, $end) = P3Utils::get_cols(\@line, $keyCols);
     # A feature overlaps if its start is to the left of our region's end and the end is to the right of our region's start.
-    print STDERR "Processing genome $genomeID, contig $contigID, start $start, end $end\n";
+#    print STDERR "Processing genome $genomeID, contig $contigID, start $start, end $end\n";
     my @filter = (@$filterList, ['eq', 'genome_id', $genomeID], ['eq', 'sequence_id', $contigID],
             ['le', 'start', $end], ['ge', 'end', $start]);
     my $resultList = P3Utils::get_data($p3, feature => \@filter, $selectList);
-    print STDERR "Found " . scalar(@$resultList) . " features\n";
+#    print STDERR "Found " . scalar(@$resultList) . " features\n";
 #    @filter = (@$filterList, ['eq', 'genome_id', $genomeID], ['eq', 'sequence_id', $contigID],
 #            ['le', 'start', $end], ['ge', 'end', $start]);
 #    my $resultList2 = P3Utils::get_data($p3, feature => \@filter, $selectList);
